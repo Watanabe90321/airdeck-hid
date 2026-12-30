@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg_obsidian">#050505</color>
+    <color name="surface_panel">#171717</color>
+    <color name="surface_elevated">#242424</color>
+    <color name="trackpad_surface">#B0101010</color>
+    <color name="key_bg">#EB292929</color>
+    <color name="key_func_bg">#ED1C1C1C</color>
+    <color name="key_pressed_bg">#F5F5F5</color>
+    <color name="key_accent_bg">#F0383838</color>
+    <color name="border_subtle">#22FFFFFF</color>
+    <color name="accent">#F5F5F5</color>
+    <color name="accent_dim">#26FFFFFF</color>
+    <color name="connected_dot">#53D88A</color>
+    <color name="status_connected">#FFFFFF</color>
+    <color name="accent_soft">#DDDDDD</color>
+    <color name="status_unavailable">#AAAAAA</color>
+    <color name="text_primary">#F2F2F2</color>
+    <color name="text_secondary">#AEAEAE</color>
+    <color name="ic_launcher_bg">#101010</color>
+</resources>

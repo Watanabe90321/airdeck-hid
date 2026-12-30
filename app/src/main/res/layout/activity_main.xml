@@ -1,0 +1,663 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/rootContainer"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_graphite"
+    android:orientation="vertical"
+    android:paddingStart="6dp"
+    android:paddingTop="4dp"
+    android:paddingEnd="6dp"
+    android:paddingBottom="4dp"
+    tools:context=".ui.MainActivity">
+
+    <!-- Slim Top Control Bar (42dp) -->
+    <LinearLayout
+        android:id="@+id/topControlBar"
+        android:layout_width="match_parent"
+        android:layout_height="42dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="4dp"
+        android:paddingEnd="4dp">
+
+        <!-- Left: Bluetooth Status Pill -->
+        <LinearLayout
+            android:id="@+id/btnBluetoothStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="34dp"
+            android:background="@drawable/bg_pill"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?attr/selectableItemBackgroundBorderless"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="10dp"
+            android:paddingEnd="12dp">
+
+            <View
+                android:id="@+id/btStatusDot"
+                android:layout_width="8dp"
+                android:layout_height="8dp"
+                android:background="@drawable/bg_status_dot" />
+
+            <ImageView
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:layout_marginStart="6dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_bluetooth"
+                app:tint="@color/accent" />
+
+            <TextView
+                android:id="@+id/tvConnectionStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:ellipsize="end"
+                android:maxWidth="190dp"
+                android:maxLines="1"
+                android:text="@string/choose_host"
+                android:textColor="@color/text_primary"
+                android:textSize="12sp"
+                android:fontFamily="sans-serif-medium" />
+        </LinearLayout>
+
+        <View
+            android:id="@+id/topSpacerLeft"
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <!-- Center: Mode Switcher -->
+        <LinearLayout
+            android:id="@+id/modeSwitcherGroup"
+            android:layout_width="wrap_content"
+            android:layout_height="34dp"
+            android:background="@drawable/bg_segmented_group"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:padding="2dp">
+
+            <TextView
+                android:id="@+id/tabTrackpad"
+                android:layout_width="72dp"
+                android:layout_height="match_parent"
+                android:background="@drawable/bg_segment_active"
+                android:gravity="center"
+                android:text="@string/mode_trackpad"
+                android:textColor="@color/bg_obsidian"
+                android:textSize="12sp"
+                android:fontFamily="sans-serif-medium" />
+
+            <TextView
+                android:id="@+id/tabSplit"
+                android:layout_width="64dp"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:text="@string/mode_split"
+                android:textColor="@color/text_secondary"
+                android:textSize="12sp"
+                android:fontFamily="sans-serif-medium" />
+
+            <TextView
+                android:id="@+id/tabKeyboard"
+                android:layout_width="64dp"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:text="@string/mode_keyboard"
+                android:textColor="@color/text_secondary"
+                android:textSize="12sp"
+                android:fontFamily="sans-serif-medium" />
+
+            <TextView
+                android:id="@+id/tabTablet"
+                android:layout_width="68dp"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:text="@string/mode_tablet"
+                android:textColor="@color/text_secondary"
+                android:textSize="12sp"
+                android:fontFamily="sans-serif-medium" />
+        </LinearLayout>
+
+        <View
+            android:id="@+id/topSpacerRight"
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <!-- Right: Quick Text + Settings -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="34dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/btnQuickText"
+                android:layout_width="wrap_content"
+                android:layout_height="34dp"
+                android:background="@drawable/bg_pill"
+                android:drawablePadding="5dp"
+                android:gravity="center"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp"
+                android:text="@string/btn_quick_text"
+                android:textColor="@color/text_primary"
+                android:textSize="12sp"
+                android:fontFamily="sans-serif-medium" />
+
+            <ImageButton
+                android:id="@+id/btnSettings"
+                android:layout_width="36dp"
+                android:layout_height="34dp"
+                android:layout_marginStart="6dp"
+                android:background="@drawable/bg_pill"
+                android:contentDescription="@string/btn_settings"
+                android:padding="7dp"
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_settings"
+                app:tint="@color/text_primary" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Portrait Second Top Row for Mode Switcher -->
+    <FrameLayout
+        android:id="@+id/topRowSecondary"
+        android:layout_width="match_parent"
+        android:layout_height="36dp"
+        android:layout_marginTop="4dp"
+        android:paddingStart="4dp"
+        android:paddingEnd="4dp"
+        android:visibility="gone" />
+
+    <!-- Inline Action Banner (shown only when BT off or permissions missing) -->
+    <LinearLayout
+        android:id="@+id/actionBanner"
+        android:layout_width="match_parent"
+        android:layout_height="38dp"
+        android:layout_marginTop="4dp"
+        android:background="@drawable/bg_pill"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="12dp"
+        android:paddingEnd="8dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/tvBannerMessage"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="@color/accent_soft"
+            android:textSize="12sp" />
+
+        <TextView
+            android:id="@+id/btnBannerAction"
+            android:layout_width="wrap_content"
+            android:layout_height="28dp"
+            android:background="@drawable/bg_segment_active"
+            android:gravity="center"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:text="@string/btn_grant_permission"
+            android:textColor="@color/bg_obsidian"
+            android:textSize="12sp"
+            android:fontFamily="sans-serif-medium" />
+    </LinearLayout>
+
+    <!-- Main Input Deck Area -->
+    <FrameLayout
+        android:id="@+id/deckContainer"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="4dp"
+        android:layout_weight="1"
+        android:splitMotionEvents="true">
+
+        <!-- 1. Trackpad Mode Container -->
+        <LinearLayout
+            android:id="@+id/trackpadModeContainer"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="horizontal"
+            android:splitMotionEvents="true"
+            android:visibility="visible">
+
+            <!-- Portrait Top Horizontal Rail -->
+            <HorizontalScrollView
+                android:id="@+id/trackpadPortraitRailScroll"
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:layout_marginBottom="5dp"
+                android:scrollbars="none"
+                android:visibility="gone" />
+
+            <!-- Left Quick Shortcut Rail (54dp wide, Landscape) -->
+            <ScrollView
+                android:id="@+id/shortcutRailScroll"
+                android:layout_width="54dp"
+                android:layout_height="match_parent"
+                android:layout_marginEnd="6dp"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:id="@+id/trackpadRailButtons"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/railEsc"
+                        android:layout_width="match_parent"
+                        android:layout_height="36dp"
+                        android:layout_marginBottom="4dp"
+                        android:background="@drawable/bg_rail_btn"
+                        android:gravity="center"
+                        android:text="@string/rail_esc"
+                        android:textColor="@color/text_primary"
+                        android:textSize="11sp"
+                        android:fontFamily="sans-serif-medium" />
+
+                    <TextView
+                        android:id="@+id/railBack"
+                        android:layout_width="match_parent"
+                        android:layout_height="36dp"
+                        android:layout_marginBottom="4dp"
+                        android:background="@drawable/bg_rail_btn"
+                        android:gravity="center"
+                        android:text="@string/rail_back"
+                        android:textColor="@color/text_primary"
+                        android:textSize="11sp" />
+
+                    <TextView
+                        android:id="@+id/railFwd"
+                        android:layout_width="match_parent"
+                        android:layout_height="36dp"
+                        android:layout_marginBottom="4dp"
+                        android:background="@drawable/bg_rail_btn"
+                        android:gravity="center"
+                        android:text="@string/rail_fwd"
+                        android:textColor="@color/text_primary"
+                        android:textSize="11sp" />
+
+                    <TextView
+                        android:id="@+id/railVolUp"
+                        android:layout_width="match_parent"
+                        android:layout_height="36dp"
+                        android:layout_marginBottom="4dp"
+                        android:background="@drawable/bg_rail_btn"
+                        android:gravity="center"
+                        android:text="@string/rail_vol_up"
+                        android:textColor="@color/accent"
+                        android:textSize="11sp" />
+
+                    <TextView
+                        android:id="@+id/railPlay"
+                        android:layout_width="match_parent"
+                        android:layout_height="36dp"
+                        android:layout_marginBottom="4dp"
+                        android:background="@drawable/bg_rail_btn"
+                        android:gravity="center"
+                        android:text="@string/rail_play"
+                        android:textColor="@color/accent"
+                        android:textSize="11sp" />
+
+                    <TextView
+                        android:id="@+id/railVolDown"
+                        android:layout_width="match_parent"
+                        android:layout_height="36dp"
+                        android:layout_marginBottom="4dp"
+                        android:background="@drawable/bg_rail_btn"
+                        android:gravity="center"
+                        android:text="@string/rail_vol_down"
+                        android:textColor="@color/accent"
+                        android:textSize="11sp" />
+
+                    <TextView
+                        android:id="@+id/railCopy"
+                        android:layout_width="match_parent"
+                        android:layout_height="36dp"
+                        android:layout_marginBottom="4dp"
+                        android:background="@drawable/bg_rail_btn"
+                        android:gravity="center"
+                        android:text="@string/rail_copy"
+                        android:textColor="@color/text_primary"
+                        android:textSize="11sp" />
+
+                    <TextView
+                        android:id="@+id/railPaste"
+                        android:layout_width="match_parent"
+                        android:layout_height="36dp"
+                        android:background="@drawable/bg_rail_btn"
+                        android:gravity="center"
+                        android:text="@string/rail_paste"
+                        android:textColor="@color/text_primary"
+                        android:textSize="11sp" />
+                </LinearLayout>
+            </ScrollView>
+
+            <!-- Touchpad + Bottom Physical Mouse Buttons -->
+            <LinearLayout
+                android:id="@+id/trackpadMainColumn"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:splitMotionEvents="true">
+
+                <com.airdeck.hid.ui.views.TouchpadView
+                    android:id="@+id/fullTouchpadView"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1" />
+
+                <LinearLayout
+                    android:id="@+id/fullMouseButtonBar"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="5dp"
+                    android:orientation="horizontal"
+                    android:splitMotionEvents="true">
+
+                    <TextView
+                        android:id="@+id/btnMouseLeft"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginEnd="5dp"
+                        android:layout_weight="2.4"
+                        android:background="@drawable/bg_mouse_btn"
+                        android:gravity="center"
+                        android:text="@string/mouse_left"
+                        android:textColor="@color/text_primary"
+                        android:textSize="13sp"
+                        android:fontFamily="sans-serif-medium" />
+
+                    <TextView
+                        android:id="@+id/btnMouseMiddle"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginEnd="5dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_mouse_btn"
+                        android:gravity="center"
+                        android:text="@string/mouse_middle"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="12sp" />
+
+                    <TextView
+                        android:id="@+id/btnMouseRight"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="2.4"
+                        android:background="@drawable/bg_mouse_btn"
+                        android:gravity="center"
+                        android:text="@string/mouse_right"
+                        android:textColor="@color/text_primary"
+                        android:textSize="13sp"
+                        android:fontFamily="sans-serif-medium" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- 2. Full Keyboard Mode Container -->
+        <FrameLayout
+            android:id="@+id/keyboardModeContainer"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone">
+
+            <com.airdeck.hid.ui.views.HidKeyboardView
+                android:id="@+id/fullKeyboardView"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+        </FrameLayout>
+
+        <!-- 3. Split Mode Container (Compact Keyboard + Compact Touchpad side-by-side) -->
+        <LinearLayout
+            android:id="@+id/splitModeContainer"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="horizontal"
+            android:splitMotionEvents="true"
+            android:visibility="gone">
+
+            <com.airdeck.hid.ui.views.HidKeyboardView
+                android:id="@+id/splitKeyboardView"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="0.62" />
+
+            <View
+                android:id="@+id/splitDivider"
+                android:layout_width="6dp"
+                android:layout_height="match_parent" />
+
+            <LinearLayout
+                android:id="@+id/splitTouchpadColumn"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="0.38"
+                android:orientation="vertical"
+                android:splitMotionEvents="true">
+
+                <com.airdeck.hid.ui.views.TouchpadView
+                    android:id="@+id/splitTouchpadView"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1" />
+
+                <LinearLayout
+                    android:id="@+id/splitMouseButtonBar"
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:layout_marginTop="4dp"
+                    android:orientation="horizontal"
+                    android:splitMotionEvents="true">
+
+                    <TextView
+                        android:id="@+id/btnSplitMouseLeft"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginEnd="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_mouse_btn"
+                        android:gravity="center"
+                        android:text="@string/mouse_left"
+                        android:textColor="@color/text_primary"
+                        android:textSize="12sp"
+                        android:fontFamily="sans-serif-medium" />
+
+                    <TextView
+                        android:id="@+id/btnSplitMouseRight"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_mouse_btn"
+                        android:gravity="center"
+                        android:text="@string/mouse_right"
+                        android:textColor="@color/text_primary"
+                        android:textSize="12sp"
+                        android:fontFamily="sans-serif-medium" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- 4. Drawing Tablet Mode Container (Samsung S Pen only) -->
+        <LinearLayout
+            android:id="@+id/tabletModeContainer"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="horizontal"
+            android:splitMotionEvents="true"
+            android:visibility="gone">
+
+            <!-- Portrait Top Horizontal Artist Rail -->
+            <HorizontalScrollView
+                android:id="@+id/tabletPortraitRailScroll"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:layout_marginBottom="6dp"
+                android:scrollbars="none"
+                android:splitMotionEvents="true"
+                android:visibility="gone" />
+
+            <FrameLayout
+                android:id="@+id/tabletLandscapeRailWrapper"
+                android:layout_width="62dp"
+                android:layout_height="match_parent"
+                android:layout_marginEnd="6dp"
+                android:splitMotionEvents="true">
+
+                <ScrollView
+                    android:id="@+id/tabletShortcutRailScroll"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:overScrollMode="never"
+                    android:scrollbars="none"
+                    android:splitMotionEvents="true">
+
+                    <LinearLayout
+                        android:id="@+id/tabletRailButtons"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:splitMotionEvents="true">
+
+                        <TextView
+                            android:id="@+id/tabletUndo"
+                            android:layout_width="match_parent"
+                            android:layout_height="46dp"
+                            android:layout_marginBottom="4dp"
+                            android:background="@drawable/bg_rail_btn"
+                            android:gravity="center"
+                            android:includeFontPadding="false"
+                            android:maxLines="1"
+                            android:text="@string/tablet_undo"
+                            android:textColor="@color/text_primary"
+                            android:textSize="12sp" />
+
+                        <TextView
+                            android:id="@+id/tabletRedo"
+                            android:layout_width="match_parent"
+                            android:layout_height="46dp"
+                            android:layout_marginBottom="4dp"
+                            android:background="@drawable/bg_rail_btn"
+                            android:gravity="center"
+                            android:includeFontPadding="false"
+                            android:maxLines="1"
+                            android:text="@string/tablet_redo"
+                            android:textColor="@color/text_primary"
+                            android:textSize="12sp" />
+
+                        <TextView
+                            android:id="@+id/tabletPanHold"
+                            android:layout_width="match_parent"
+                            android:layout_height="46dp"
+                            android:layout_marginBottom="4dp"
+                            android:background="@drawable/bg_rail_btn"
+                            android:gravity="center"
+                            android:includeFontPadding="false"
+                            android:maxLines="1"
+                            android:text="@string/tablet_pan"
+                            android:textColor="@color/accent"
+                            android:textSize="12sp"
+                            android:fontFamily="sans-serif-medium" />
+
+                        <TextView
+                            android:id="@+id/tabletEyedropperHold"
+                            android:layout_width="match_parent"
+                            android:layout_height="46dp"
+                            android:layout_marginBottom="4dp"
+                            android:background="@drawable/bg_rail_btn"
+                            android:gravity="center"
+                            android:includeFontPadding="false"
+                            android:maxLines="1"
+                            android:text="@string/tablet_eyedropper"
+                            android:textColor="@color/accent"
+                            android:textSize="12sp"
+                            android:fontFamily="sans-serif-medium" />
+
+                        <TextView
+                            android:id="@+id/tabletBrushUp"
+                            android:layout_width="match_parent"
+                            android:layout_height="46dp"
+                            android:layout_marginBottom="4dp"
+                            android:background="@drawable/bg_rail_btn"
+                            android:gravity="center"
+                            android:includeFontPadding="false"
+                            android:maxLines="1"
+                            android:text="@string/tablet_brush_up"
+                            android:textColor="@color/text_primary"
+                            android:textSize="12sp" />
+
+                        <TextView
+                            android:id="@+id/tabletBrushDown"
+                            android:layout_width="match_parent"
+                            android:layout_height="46dp"
+                            android:layout_marginBottom="4dp"
+                            android:background="@drawable/bg_rail_btn"
+                            android:gravity="center"
+                            android:includeFontPadding="false"
+                            android:maxLines="1"
+                            android:text="@string/tablet_brush_down"
+                            android:textColor="@color/text_primary"
+                            android:textSize="12sp" />
+
+                        <TextView
+                            android:id="@+id/tabletEraserToggle"
+                            android:layout_width="match_parent"
+                            android:layout_height="46dp"
+                            android:layout_marginBottom="4dp"
+                            android:background="@drawable/bg_rail_btn"
+                            android:gravity="center"
+                            android:includeFontPadding="false"
+                            android:maxLines="1"
+                            android:text="@string/tablet_eraser"
+                            android:textColor="@color/text_primary"
+                            android:textSize="12sp" />
+
+                        <TextView
+                            android:id="@+id/tabletAspectCycle"
+                            android:layout_width="match_parent"
+                            android:layout_height="46dp"
+                            android:layout_marginBottom="4dp"
+                            android:background="@drawable/bg_rail_btn"
+                            android:gravity="center"
+                            android:includeFontPadding="false"
+                            android:maxLines="1"
+                            android:text="16:9"
+                            android:textColor="@color/text_secondary"
+                            android:textSize="12sp"
+                            android:fontFamily="sans-serif-medium" />
+
+                        <TextView
+                            android:id="@+id/tabletRotateCycle"
+                            android:layout_width="match_parent"
+                            android:layout_height="46dp"
+                            android:layout_marginBottom="0dp"
+                            android:background="@drawable/bg_rail_btn"
+                            android:gravity="center"
+                            android:includeFontPadding="false"
+                            android:maxLines="1"
+                            android:text="↻ 0°"
+                            android:textColor="@color/text_secondary"
+                            android:textSize="12sp"
+                            android:fontFamily="sans-serif-medium" />
+                    </LinearLayout>
+                </ScrollView>
+            </FrameLayout>
+
+            <com.airdeck.hid.ui.views.DrawingTabletView
+                android:id="@+id/drawingTabletView"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1" />
+        </LinearLayout>
+    </FrameLayout>
+</LinearLayout>
